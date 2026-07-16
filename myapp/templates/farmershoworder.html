@@ -1,0 +1,194 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+<style>
+    /* General Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.cart-section {
+    padding: 40px 0;
+    background-color: #ffffff;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Cart Table */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-header {
+    background-color: #4CAF50;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+}
+
+.cart-header th {
+    padding: 15px;
+    font-size: 16px;
+}
+
+.cart-table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.cart-table tbody tr:hover {
+    background-color: #f4f4f4;
+}
+
+.cart-table td {
+    padding: 15px;
+    font-size: 14px;
+    vertical-align: middle;
+    text-align: left;
+}
+
+.prod-column {
+    display: flex;
+    align-items: center;
+}
+
+.prod-column .column-box {
+    margin-left: 10px;
+}
+
+.prod-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.qty {
+    text-align: center;
+    color: #666;
+}
+
+/* Button Styling */
+.btn {
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #4CAF50;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease-in-out;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cart-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .cart-header, .cart-table tbody tr, .cart-table td {
+        display: block;
+        text-align: left;
+    }
+
+    .cart-header th, .cart-table td {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .prod-column {
+        flex-direction: column;
+    }
+}
+
+</style>
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">My Orders</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>My Orders</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+
+
+
+<br><br><br>
+    <section class="cart-section pb0">
+        <div class="container">
+            <!--Cart Outer-->
+            <div class="cart-outer">
+                <div class="table-outer">
+                    <table class="cart-table">
+                        <thead class="cart-header">
+                            <tr>
+                                            <th>OrderId</th>
+                                            <th>Product Name</th>
+                                            <th>Quantity</th>
+                                            <th>Price</th>
+                                            <th>Total</th>
+                                        </tr>
+                        </thead>
+                        <tbody>
+                                    {% for order in sellerorderdetails %}
+                                                                    <tr>
+                                <td class="cart-product-name">
+                                    <div class="column-box">
+                                        <h2>{{ order.id }}</h2>
+                                    </div>
+                                </td>
+                                <td class="cart-product-name">
+                                    <div class="column-box">
+                                        <h2>{{ order.product.name }}</h2>
+                                    </div>
+                                </td>
+                                <td class="qty">
+                                    {{ order.Quantity }}
+                                </td>
+                                <td class="qty">
+                                    {{ order.product.price }}
+                                </td>
+                                <td class="qty">
+                                    {{ order.Price }}
+                                </td>
+                            </tr>
+                            {%endfor%}
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<br><br>
+
+    {%endblock%}

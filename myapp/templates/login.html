@@ -1,0 +1,94 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">Login</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Login</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+        <!-- Login Start -->
+        <section class="login-page">
+            <div class="container">
+                <div class="login-page__wrap">
+                    <h3 class="login-page__wrap__title">Login your Account:</h3>
+                    <form class="login-page__form" action="/login" method="post">
+                        {%csrf_token%}
+                        <div class="login-page__form-input-box">
+<input
+                                type="email"
+                                name="email2"
+                                id="email"
+                                placeholder="Enter your email"
+                                required
+                                oninput="
+                                    const email = this.value.trim();
+                                    const isValidEmailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                                    const containsGmail = email.includes('@gmail.com');
+                                    if (!isValidEmailFormat || !containsGmail) {
+                                        this.setCustomValidity('Please enter a valid Gmail address');
+                                        this.reportValidity();
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.reportValidity();
+                                    }"
+                            >                        </div>
+                        <div class="login-page__form-input-box">
+<input
+                                type="password"
+                                name="password2"
+                                id="password"
+                                placeholder="Enter your password"
+                                required
+                                oninput="
+                                    const password = this.value.trim();
+                                    const hasLowerCase = /[a-z]/.test(password);
+                                    const hasDigit = /\d/.test(password);
+                                    if (password.length < 5) {
+                                        this.setCustomValidity('Password must be at least 5 characters long');
+                                        this.reportValidity();
+                                    } else if (!hasLowerCase) {
+                                        this.setCustomValidity('Password must contain at least one lowercase letter');
+                                        this.reportValidity();
+                                    } else if (!hasDigit) {
+                                        this.setCustomValidity('Password must contain at least one digit');
+                                        this.reportValidity();
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.reportValidity();
+                                    }"
+                            >                        </div>
+                        <div class="login-page__check-forgot">
+                            <div class="login-page__checked-box">
+                                <input type="checkbox" name="save-data" id="save-data">
+                                <label for="save-data"><span></span>Remember Me?</label>
+                            </div>
+                            <div class="login-page__form-forgot-password">
+                                <a href=" {% static 'login.html' %} ">Forgot your Passowrd?</a>
+                            </div>
+                        </div>
+                        <button type="submit" class="alefox-btn">
+                            <span class="alefox-btn__item"></span>
+                            <span class="alefox-btn__item"></span>
+                            <span class="alefox-btn__item"></span>
+                            <span class="alefox-btn__item"></span>
+                            Login
+                        </button>
+                    </form>
+                </div><!-- login-form -->
+            </div>
+        </section>
+        <!-- Login End -->
+
+
+   {%endblock%}

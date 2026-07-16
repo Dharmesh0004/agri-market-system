@@ -1,0 +1,587 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">About Us</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>About</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+        <section class="about-one">
+            <div class="about-one__shape" style="background-image: url( {% static 'assets/images/resources/about-1-shape-1.png' %} );"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="about-one__image wow fadeInLeft" data-wow-delay="200ms">
+                            <img src=" {% static 'assets/images/resources/about-1-3.jpg' %} " alt="alefox">
+                            <div class="about-one__image__two">
+                                <img src=" {% static 'assets/images/resources/about-1-2.jpg' %} " alt="alefox">
+                            </div>
+                            <div class="about-one__image__three">
+                                <img src=" {% static 'assets/images/shapes/about-1-brand.png' %} " alt="alefox">
+                            </div>
+                        </div><!-- /.about-one__image -->
+                    </div><!-- /.col-lg-6 -->
+                    <div class="col-lg-6 wow fadeInRight" data-wow-delay="300ms">
+                        <div class="about-one__content">
+                            <div class="sec-title text-left">
+
+                                <h6 class="sec-title__tagline bw-split-in-right"><span class="sec-title__tagline__left-leaf" style="background-image: url( {% static 'assets/images/shapes/leaf.png' %} );"></span>Our About Us<span class="sec-title__tagline__right-leaf" style="background-image: url(assets/images/shapes/leaf.png);"></span></h6><!-- /.sec-title__tagline -->
+
+                                <h3 class="sec-title__title bw-split-in-left">This Organic of Agriculture About Food Market.</h3><!-- /.sec-title__title -->
+                            </div><!-- /.sec-title -->
+                            <p class="about-one__content__text">
+                                Organic address a range of simply application and infrastructure this of passages of available, but the
+                                majority have suffered poor alteration in some form.
+                            </p>
+                            <div class="about-one__content__quote">
+                                <i class="icon-farmer-two"></i>
+                                There are many variations of passages of available but the have suffered alteration in some form.
+                            </div>
+                            <div class="about-one__content__border"></div>
+                            <ul class="about-one__content__list">
+                                <li><span class="icon-check-mark"></span>There are many variations of pass available.</li>
+                                <li><span class="icon-check-mark"></span>Organic Return Policy Money back guarantee</li>
+                                <li><span class="icon-check-mark"></span>Atiam rhoncus sit amet adip scing sed ipsum.</li>
+                            </ul>
+                            <a href="/about" class="alefox-btn">
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                About More
+                            </a>
+                        </div><!-- /.why-choose-two__content -->
+                    </div><!-- /.col-lg-6 -->
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /.about-one -->
+
+        <section class="funfact-one funfact-one--about">
+            <div class="container">
+                <ul class="list-unstyled funfact-one__list">
+                    <li>
+                        <div class="funfact-one__list__icon"><span class="icon-agronomy"></span></div>
+                        <div class="funfact-one__list__content">
+                            <h5 class="funfact-one__list__number count-box"><span class="count-text" data-stop="99" data-speed="1500"></span>M+</h5>
+                            <p class="funfact-one__list__text">Healthy Food</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="funfact-one__list__icon"><span class="icon-management"></span></div>
+                        <div class="funfact-one__list__content">
+                            <h5 class="funfact-one__list__number count-box"><span class="count-text" data-stop="68" data-speed="1500"></span>K+</h5>
+                            <p class="funfact-one__list__text">Expert Team</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="funfact-one__list__icon"><span class="icon-sustainability"></span></div>
+                        <div class="funfact-one__list__content">
+                            <h5 class="funfact-one__list__number count-box"><span class="count-text" data-stop="789" data-speed="1500"></span>+</h5>
+                            <p class="funfact-one__list__text">Food Now</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="funfact-one__list__icon"><span class="icon-save-energy"></span></div>
+                        <div class="funfact-one__list__content">
+                            <h5 class="funfact-one__list__number count-box"><span class="count-text" data-stop="424" data-speed="1500"></span>+</h5>
+                            <p class="funfact-one__list__text">Food Organic</p>
+                        </div>
+                    </li>
+                </ul>
+            </div><!-- /.container -->
+        </section><!-- /.funfact-one -->
+
+        <section class="testimonials-one">
+            <div class="testimonials-one__shape" style="background-image: url( {% static 'assets/images/resources/testimonials-shape-1.png' %} );"></div>
+            <div class="container">
+                <div class="testimonials-one__wrapper">
+                    <h2 class="testimonials-one__wrapper__title">Testimonials</h2>
+                    <ul class="testimonials-one__carousel-thumb alefox-slick__carousel" data-slick-options='{
+				"slidesToShow": 3,
+				"slidesToScroll": 1,
+				"autoplay": true,
+				"centerMode": true,
+				"asNavFor": ".testimonials-one__carousel",
+				"focusOnSelect": true,
+				"vertical": true,
+				"verticalSwiping": true,
+				"dots": false,
+				"centerPadding": 0,
+				"arrows": false,
+				"responsive": [
+					{
+						"breakpoint": 992,
+						"settings": {
+							"vertical": false,
+							"verticalSwiping": false
+						}
+					}
+				]
+				}'>
+                        <li role="presentation">
+                            <span class="testimonials-one__meta-thumb"><img src=" {% static 'assets/images/resources/testi-1-1.jpg' %} " alt="alefox"></span>
+                        </li><!-- Testimonial Item -->
+                        <li role="presentation">
+                            <span class="testimonials-one__meta-thumb"><img src=" {% static 'assets/images/resources/testi-1-2.jpg' %} " alt="alefox"></span>
+                        </li><!-- Testimonial Item -->
+                        <li role="presentation">
+                            <span class="testimonials-one__meta-thumb"><img src=" {% static 'assets/images/resources/testi-1-3.jpg' %} " alt="alefox"></span>
+                        </li><!-- Testimonial Item -->
+                        <li role="presentation">
+                            <span class="testimonials-one__meta-thumb"><img src=" {% static 'assets/images/resources/testi-1-4.jpg' %} " alt="alefox"></span>
+                        </li><!-- Testimonial Item -->
+                        <li role="presentation">
+                            <span class="testimonials-one__meta-thumb"><img src=" {% static 'assets/images/resources/testi-1-5.jpg' %} " alt="alefox"></span>
+                        </li><!-- Testimonial Item -->
+                    </ul><!-- Testimonial Thumb -->
+                    <div class="testimonials-one__carousel alefox-slick__carousel" data-slick-options='{
+				"slidesToShow": 1,
+				"slidesToScroll": 1,
+				"asNavFor": ".testimonials-one__carousel-thumb",
+				"autoplay": true,
+				"dots": false,
+				"centerPadding": 0,
+				"arrows": false,
+				"nextArrow": "<button class=\"next\"><i class=\"icon-right-arrow-two1\"></i></button>",
+				"prevArrow": "<button class=\"prev\"><i class=\"icon-right-arrow-two\"></i></button>"
+				}'>
+                        <div class="item">
+                            <div class="testimonials-one__item">
+                                <div class="testimonials-one__item__thumb">
+                                    <img src=" {% static 'assets/images/resources/testi-1-1.jpg' %} " alt="alefox">
+                                </div>
+                                <div class="testimonials-one__item__content">
+                                    <div class="testimonials-one__item__ratings">
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                    </div>
+                                    <div class="testimonials-one__item__quote">
+                                        Continued at up to zealously necessary we retar this surrounded sir motionless of this she end literature.
+                                        Gay direction this food neglected but supported sociable not pretended.
+                                    </div>
+                                    <h5 class="testimonials-one__item__name">Joseph Kennedy</h5>
+                                    <span class="testimonials-one__item__designation">Founder</span>
+                                    <div class="testimonials-one__item__icon"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                            </div><!-- testimonial-item -->
+                        </div><!-- item -->
+                        <div class="item">
+                            <div class="testimonials-one__item">
+                                <div class="testimonials-one__item__thumb">
+                                    <img src=" {% static 'assets/images/resources/testi-1-2.jpg' %} " alt="alefox">
+                                </div>
+                                <div class="testimonials-one__item__content">
+                                    <div class="testimonials-one__item__ratings">
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                    </div>
+                                    <div class="testimonials-one__item__quote">
+                                        Continued at up to zealously necessary we retar this surrounded sir motionless of this she end literature.
+                                        Gay direction this food neglected but supported sociable not pretended.
+                                    </div>
+                                    <h5 class="testimonials-one__item__name">Mike Hardson</h5>
+                                    <span class="testimonials-one__item__designation">Manager</span>
+                                    <div class="testimonials-one__item__icon"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                            </div><!-- testimonial-item -->
+                        </div><!-- item -->
+                        <div class="item">
+                            <div class="testimonials-one__item">
+                                <div class="testimonials-one__item__thumb">
+                                    <img src=" {% static 'assets/images/resources/testi-1-3.jpg' %} " alt="alefox">
+                                </div>
+                                <div class="testimonials-one__item__content">
+                                    <div class="testimonials-one__item__ratings">
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                    </div>
+                                    <div class="testimonials-one__item__quote">
+                                        Continued at up to zealously necessary we retar this surrounded sir motionless of this she end literature.
+                                        Gay direction this food neglected but supported sociable not pretended.
+                                    </div>
+                                    <h5 class="testimonials-one__item__name">Steve Smith</h5>
+                                    <span class="testimonials-one__item__designation">Reviewer</span>
+                                    <div class="testimonials-one__item__icon"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                            </div><!-- testimonial-item -->
+                        </div><!-- item -->
+                        <div class="item">
+                            <div class="testimonials-one__item">
+                                <div class="testimonials-one__item__thumb">
+                                    <img src=" {% static 'assets/images/resources/testi-1-4.jpg' %} " alt="alefox">
+                                </div>
+                                <div class="testimonials-one__item__content">
+                                    <div class="testimonials-one__item__ratings">
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                    </div>
+                                    <div class="testimonials-one__item__quote">
+                                        Continued at up to zealously necessary we retar this surrounded sir motionless of this she end literature.
+                                        Gay direction this food neglected but supported sociable not pretended.
+                                    </div>
+                                    <h5 class="testimonials-one__item__name">Jerome Taylor</h5>
+                                    <span class="testimonials-one__item__designation">Developer</span>
+                                    <div class="testimonials-one__item__icon"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                            </div><!-- testimonial-item -->
+                        </div><!-- item -->
+                        <div class="item">
+                            <div class="testimonials-one__item">
+                                <div class="testimonials-one__item__thumb">
+                                    <img src=" {% static 'assets/images/resources/testi-1-5.jpg' %} " alt="alefox">
+                                </div>
+                                <div class="testimonials-one__item__content">
+                                    <div class="testimonials-one__item__ratings">
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                        <i class="icofont-star"></i>
+                                    </div>
+                                    <div class="testimonials-one__item__quote">
+                                        Continued at up to zealously necessary we retar this surrounded sir motionless of this she end literature.
+                                        Gay direction this food neglected but supported sociable not pretended.
+                                    </div>
+                                    <h5 class="testimonials-one__item__name">Mark Wood</h5>
+                                    <span class="testimonials-one__item__designation">Customer</span>
+                                    <div class="testimonials-one__item__icon"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                            </div><!-- testimonial-item -->
+                        </div><!-- item -->
+                    </div><!-- testimonial-content -->
+                </div>
+            </div><!-- /.container -->
+        </section><!-- /.testimonials-one -->
+
+        <section class="faq-one">
+            <div class="faq-one__shape" style="background-image: url( {% static 'assets/images/resources/faq-shape-1.png' %} );"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 wow fadeInUp" data-wow-delay="100ms">
+                        <div class="faq-one__content">
+                            <div class="sec-title text-left">
+
+                                <h6 class="sec-title__tagline bw-split-in-right"><span class="sec-title__tagline__left-leaf" style="background-image: url( {% static 'assets/images/shapes/leaf.png' %} );"></span>Faq Us<span class="sec-title__tagline__right-leaf" style="background-image: url(assets/images/shapes/leaf.png);"></span></h6><!-- /.sec-title__tagline -->
+
+                                <h3 class="sec-title__title bw-split-in-left">We Are Any Question Faq Please Organic Food</h3><!-- /.sec-title__title -->
+                            </div><!-- /.sec-title --><!-- section-title -->
+                            <p class="faq-one__content__text">
+                                Organic address a range of simply application and infrastructure this of passages of available, but the majority
+                                have suffered poor alteration in some form.
+                            </p>
+                            <div class="faq-one__accordion alefox-accrodion" data-grp-name="alefox-accrodion">
+                                <div class="accrodion">
+                                    <div class="accrodion-title">
+                                        <h4>
+                                            <span class="accrodion-title__number"></span>
+                                            Agriculture Food Why is it important ?
+                                            <span class="accrodion-title__icon"></span><!-- /.accrodion-title__icon -->
+                                        </h4>
+                                    </div><!-- /.accordian-title -->
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p>
+                                                Organic address a range of simply application infrastructure of of available, but the majority have suffered.
+                                            </p>
+                                        </div><!-- /.accordian-content -->
+                                    </div>
+                                </div><!-- /.accordian-item -->
+                                <div class="accrodion active">
+                                    <div class="accrodion-title">
+                                        <h4>
+                                            <span class="accrodion-title__number"></span>
+                                            Bennings Appetite This Disposed ?
+                                            <span class="accrodion-title__icon"></span><!-- /.accrodion-title__icon -->
+                                        </h4>
+                                    </div><!-- /.accordian-title -->
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p>
+                                                Organic address a range of simply application infrastructure of of available, but the majority have suffered.
+                                            </p>
+                                        </div><!-- /.accordian-content -->
+                                    </div>
+                                </div><!-- /.accordian-item -->
+                                <div class="accrodion">
+                                    <div class="accrodion-title">
+                                        <h4>
+                                            <span class="accrodion-title__number"></span>
+                                            Reprehenderit in voluptate ?
+                                            <span class="accrodion-title__icon"></span><!-- /.accrodion-title__icon -->
+                                        </h4>
+                                    </div><!-- /.accordian-title -->
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p>
+                                                Organic address a range of simply application infrastructure of of available, but the majority have suffered.
+                                            </p>
+                                        </div><!-- /.accordian-content -->
+                                    </div>
+                                </div><!-- /.accordian-item -->
+                                <div class="accrodion">
+                                    <div class="accrodion-title">
+                                        <h4>
+                                            <span class="accrodion-title__number"></span>
+                                            Refresing to get such a touch ?
+                                            <span class="accrodion-title__icon"></span><!-- /.accrodion-title__icon -->
+                                        </h4>
+                                    </div><!-- /.accordian-title -->
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p>
+                                                Organic address a range of simply application infrastructure of of available, but the majority have suffered.
+                                            </p>
+                                        </div><!-- /.accordian-content -->
+                                    </div>
+                                </div><!-- /.accordian-item -->
+                            </div>
+                        </div><!-- /.faq-one__contact -->
+                    </div><!-- /.col-lg-6 -->
+                    <div class="col-xl-6">
+                        <div class="faq-one__image wow fadeInUp">
+                            <img src=" {% static 'assets/images/resources/faq-1-1.jpg' %} " alt="alefox">
+                            <div class="faq-one__image__shape-one wow fadeInLeft" data-wow-delay="300ms">
+                                <img src=" {% static 'assets/images/shapes/faq-shape.png' %} " alt="alefox">
+                            </div>
+                            <div class="faq-one__image__shape-two wow fadeInRight" data-wow-delay="200ms">
+                                <img src=" {% static 'assets/images/shapes/faq-shape-2.png' %} " alt="alefox">
+                            </div>
+                        </div>
+                    </div><!-- /.col-lg-6 -->
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /.faq-one -->
+
+        <section class="skill-one">
+            <div class="skill-one__bg" style="background-image: url( {% static 'assets/images/backgrounds/skill-bg-1.jpg' %} );"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-5">
+                        <div class="alefox-stretch-element-inside-column">
+                            <div class="skill-one__image wow slideInLeft">
+                                <img src=" {% static 'assets/images/resources/skill-video-bg.jpg' %} " alt="alefox">
+                                <a href="https://www.youtube.com/watch?v=h9MbznbxlLc" class="video-popup">
+                                    <i class="icon-play-button"></i>
+                                    <i class="ripple"></i>
+                                </a>
+                            </div><!-- /.skill-one__image -->
+                        </div><!-- /.stretch-element-inside-column -->
+                        <ul class="skill-one__wrapper wow fadeInUp">
+                            <li>
+                                <div class="progress-box">
+                                    <div class="graph-outer">
+                                        <input type="text" class="dial" data-fgColor="#f6f6f6" data-bgColor="#5eab70" data-width="104" data-height="104" data-linecap="normal" value="50">
+                                        <div class="inner-text count-box">
+                                            <span class="count-text" data-stop="50" data-speed="2000"></span><span class="count-Parsent">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="skill-one__wrapper__title">Farmed</h5>
+                            </li>
+                            <li>
+                                <div class="progress-box">
+                                    <div class="graph-outer">
+                                        <input type="text" class="dial" data-fgColor="#f6f6f6" data-bgColor="#5eab70" data-width="104" data-height="104" data-linecap="normal" value="80">
+                                        <div class="inner-text count-box">
+                                            <span class="count-text" data-stop="80" data-speed="2000"></span><span class="count-Parsent">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="skill-one__wrapper__title">Agricultur</h5>
+                            </li>
+                            <li>
+                                <div class="progress-box">
+                                    <div class="graph-outer">
+                                        <input type="text" class="dial" data-fgColor="#f6f6f6" data-bgColor="#5eab70" data-width="104" data-height="104" data-linecap="normal" value="72">
+                                        <div class="inner-text count-box">
+                                            <span class="count-text" data-stop="72" data-speed="2000"></span><span class="count-Parsent">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="skill-one__wrapper__title"> Harvest</h5>
+                            </li>
+                        </ul>
+                    </div><!-- /.col-xl-5 -->
+                    <div class="col-xl-7">
+                        <div class="skill-one__content wow fadeInRight">
+                            <div class="skill-one__content__shape" style="background-image: url( {% static 'assets/images/shapes/skill-1-shape.png' %} );"></div>
+                            <h3 class="skill-one__content__title">We Organic Best Healthy Skill This Products.</h3>
+                            <p class="skill-one__content__text">
+                                Organic address a range of simply application and infrastructure this of passages of available, but the
+                                majority have suffered poor alteration in some form.
+                            </p>
+                            <ul class="skill-one__content__list">
+                                <li><span class="icon-check-mark"></span>If you are going to use a this passage</li>
+                                <li><span class="icon-check-mark"></span>We provide a revolutionary level of Food</li>
+                                <li><span class="icon-check-mark"></span>Various versions have evolved the food</li>
+                            </ul>
+                            <a href="/contact" class="alefox-btn">
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                Discover More
+                            </a>
+                        </div>
+                    </div><!-- /.col-xl-7 -->
+                </div>
+            </div>
+        </section>
+
+        <section class="team-one">
+            <div class="container">
+                <div class="sec-title text-center">
+
+                    <h6 class="sec-title__tagline bw-split-in-right"><span class="sec-title__tagline__left-leaf" style="background-image: url( {% static 'assets/images/shapes/leaf.png' %} );"></span>Our Team People<span class="sec-title__tagline__right-leaf" style="background-image: url(assets/images/shapes/leaf.png);"></span></h6><!-- /.sec-title__tagline -->
+
+                    <h3 class="sec-title__title bw-split-in-left">Meet The Team Member</h3><!-- /.sec-title__title -->
+                </div><!-- /.sec-title -->
+                <div class="team-one__carousel alefox-owl__carousel alefox-owl__carousel--with-shadow alefox-owl__carousel--basic-nav owl-carousel" data-owl-options='{
+				"items": 1,
+				"margin": 0,
+				"loop": false,
+				"smartSpeed": 700,
+				"nav": false,
+				"navText": ["<span class=\"fa fa-angle-left\"></span>","<span class=\"fa fa-angle-right\"></span>"],
+				"dots": true,
+				"autoplay": false,
+				"responsive": {
+					"0": {
+						"items": 1
+					},
+					"768": {
+						"items": 2,
+						"margin": 30
+					},
+					"992": {
+						"items": 3,
+						"margin": 30
+					}
+				}
+			}'>
+                    <div class="item">
+                        <div class="team-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='000ms'>
+                            <div class="team-card__image">
+                                <img src=" {% static 'assets/images/team/team-1-1.jpg' %} " alt="Sonia Garcia">
+                            </div><!-- /.team-card__image -->
+                            <div class="team-card__content">
+                                <h3 class="team-card__title">
+                                    <a href="/about">Sonia Garcia</a>
+                                </h3><!-- /.team-card__title -->
+                                <p class="team-card__designation">Founder</p><!-- /.team-card__designation -->
+                            </div><!-- /.team-card__content -->
+                            <div class="team-card__social">
+
+                                <a href="https://facebook.com/">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                    <span class="sr-only">Facebook</span>
+                                </a>
+                                <a href="https://pinterest.com/">
+                                    <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                    <span class="sr-only">Pinterest</span>
+                                </a>
+                                <a href="https://twitter.com/">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    <span class="sr-only">Twitter</span>
+                                </a>
+                                <a href="https://instagram.com/">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    <span class="sr-only">Instagram</span>
+                                </a>
+                            </div><!-- /.team-card__social__list -->
+                        </div><!-- /.team-card -->
+                    </div><!-- /.item -->
+                    <div class="item">
+                        <div class="team-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='100ms'>
+                            <div class="team-card__image">
+                                <img src=" {% static 'assets/images/team/team-1-2.jpg' %} " alt="Richard Behler">
+                            </div><!-- /.team-card__image -->
+                            <div class="team-card__content">
+                                <h3 class="team-card__title">
+                                    <a href="/about">Richard Behler</a>
+                                </h3><!-- /.team-card__title -->
+                                <p class="team-card__designation">Farmar</p><!-- /.team-card__designation -->
+                            </div><!-- /.team-card__content -->
+                            <div class="team-card__social">
+
+                                <a href="https://facebook.com/">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                    <span class="sr-only">Facebook</span>
+                                </a>
+                                <a href="https://pinterest.com/">
+                                    <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                    <span class="sr-only">Pinterest</span>
+                                </a>
+                                <a href="https://twitter.com/">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    <span class="sr-only">Twitter</span>
+                                </a>
+                                <a href="https://instagram.com/">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    <span class="sr-only">Instagram</span>
+                                </a>
+                            </div><!-- /.team-card__social__list -->
+                        </div><!-- /.team-card -->
+                    </div><!-- /.item -->
+                    <div class="item">
+                        <div class="team-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='200ms'>
+                            <div class="team-card__image">
+                                <img src=" {% static 'assets/images/team/team-1-3.jpg' %} " alt="Tony Feingold">
+                            </div><!-- /.team-card__image -->
+                            <div class="team-card__content">
+                                <h3 class="team-card__title">
+                                    <a href="/about">Tony Feingold</a>
+                                </h3><!-- /.team-card__title -->
+                                <p class="team-card__designation">Marketing</p><!-- /.team-card__designation -->
+                            </div><!-- /.team-card__content -->
+                            <div class="team-card__social">
+
+                                <a href="https://facebook.com/">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                    <span class="sr-only">Facebook</span>
+                                </a>
+                                <a href="https://pinterest.com/">
+                                    <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                    <span class="sr-only">Pinterest</span>
+                                </a>
+                                <a href="https://twitter.com/">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    <span class="sr-only">Twitter</span>
+                                </a>
+                                <a href="https://instagram.com/">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    <span class="sr-only">Instagram</span>
+                                </a>
+                            </div><!-- /.team-card__social__list -->
+                        </div><!-- /.team-card -->
+                    </div><!-- /.item -->
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /.team-one -->
+
+
+
+      {%endblock%}

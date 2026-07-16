@@ -1,0 +1,66 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">Complaint</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Complaint</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+<section class="w3l-form1 py-5">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-lg-8">
+				<div class="card shadow-sm border"><br><br>
+					<div>
+						<h4 align="center">Complaint</h4>
+					</div>
+					<div class="card-body">
+						<form method="post" action="/complaint_submit">
+							{% csrf_token %}
+							<div class="form-group">
+										<label for="plant">Select Order</label>
+											{% if orderdetails %}
+										<select name="orders" id="plant" class="form-control">
+											{% for order in orderdetails %}
+								<option value="{{ order.id }}">Order ID: {{ order.id }} - User: {{ order.user.name }} - Status: {{ order.order_status }} - Total: {{order.amount}}</option>
+							{% endfor %}
+											{% else %}
+						<p>No Orders available for feedback.</p>
+					{% endif %}
+										</select>
+									</div>
+
+
+							<div class="form-group mb-3">
+								<label for="subject" class="form-label">Subject</label>
+								<input type="text" name="subject1" id="subject" class="form-control" placeholder="Enter Subject" required>
+							</div>
+
+							<div class="form-group mb-4">
+								<label for="description" class="form-label">Description</label>
+								<textarea name="description1" id="description" class="form-control" rows="5" placeholder="Describe your issue here..." required></textarea>
+							</div>
+
+							<div class="text-center">
+								<button type="submit" class="btn btn-success">Submit Complaint</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+{%endblock%}

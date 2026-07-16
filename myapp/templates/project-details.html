@@ -1,0 +1,194 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">Projects Details</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Projects</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+        <section class="project-details">
+            <div class="container">
+                <div class="project-details__image">
+                    <img src=" {% static 'assets/images/project/project-details.jpg' %} " alt="alefox">
+                </div>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="project-details__content">
+                            <h3 class="project-details__title">Garden Maintenance</h3>
+                            <p class="project-details__text">
+                                Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Diam enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                                Duis aute irure dolor in reprehenderit
+                            </p>
+                            <p class="project-details__text">
+                                Nor again is there anyone who loves or pursues or desires to obtain pain of itself, because it is pain, but because
+                                occasionally circumstances occur in which toil and pain can procure him some great pleasure. To take a trivial example,
+                                which of us ever undertakes laborious physical exercise
+                            </p>
+                            <h4 class="project-details__title-two">Project Aims</h4>
+                            <p class="project-details__text">
+                                Here's how we protect you and our team members while providing the deepest, most thorough residential house cleaning in
+                                the industry But who has any right to find fault with a man who chooses to enjoy a lorem pleasure that has no annoying
+                                consequences, or one who avoids a pain that produces
+                            </p>
+                            <p class="project-details__text">
+                                Nor again is there anyone who loves or pursues or desires to obtain pain of itself, because it is pain, but because
+                                occasionally circumstances occur in which toil and pain can procure him some great pleasure. Lorem Ipsum has been
+                                the ndustry stan when an unknown printer took a firm.
+                            </p>
+                            <div class="row gutter-y-30 mt50">
+                                <div class="col-md-4">
+                                    <img src=" {% static 'assets/images/project/project-details-two.jpg' %} " alt="alefox">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="project-details__benefit">
+                                        <h4 class="project-details__benefit__title">Challenges</h4>
+                                        <p class="project-details__benefit__text">
+                                            There are many variations of passages of Lorem Ipsum available Developing an international network of producers, advisors
+                                        </p>
+                                        <ul class="project-details__benefit__list">
+                                            <li><span class="icon-check-mark"></span>Lawn mowing</li>
+                                            <li><span class="icon-check-mark"></span>Trimming of small trees and bushes</li>
+                                            <li><span class="icon-check-mark"></span>Planting or replanting of plants</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-details__bottom">
+                                <h3 class="project-details__bottom__title">
+                                    To landscape your outside area is to modify the look in a<br> variety of different ways
+                                </h3>
+                                <p class="project-details__bottom__text">
+                                    Perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
+                                    quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia
+                                    voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <ul class="project-details__info">
+                            <li><span>Clients:</span>Tom Wiliam</li>
+                            <li><span>Category:</span>Oranic Food</li>
+                            <li><span>Date:</span>March 23, 2024</li>
+                            <li><span>Location:</span>London</li>
+                            <li><span>Value:</span>$1000.00</li>
+                        </ul>
+                        <div class="project-details__help">
+                            <div class="project-details__help__bg" style="background-image: url( {% static 'assets/images/project/help-bg.jpg' %} );"></div>
+                            <h4 class="project-details__help__title">Book a FREE Professional Gardening Consultation!</h4>
+                            <a href=" {% static 'contact.html' %} " class="alefox-btn">
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-two project-two--details">
+            <div class="container">
+                <h3 class="project-two--details__title wow fadeInUp">
+                    Our Similar Completed<br> Projects
+                </h3>
+                <div class="project-two__carousel alefox-owl__carousel alefox-owl__carousel--with-shadow alefox-owl__carousel--basic-nav owl-carousel owl-theme" data-owl-options='{
+				"items": 1,
+				"margin": 30,
+				"loop": false,
+				"smartSpeed": 700,
+				"nav": false,
+				"navText": ["<span class=\"icofont-bubble-left\"></span>","<span class=\"icofont-bubble-righ\"></span>"],
+				"dots": true,
+				"autoplay": false,
+				"responsive": {
+					"0": {
+						"items": 1
+					},
+					"768": {
+						"items": 2
+					},
+					"992": {
+						"items": 3
+					}
+				}
+			}'>
+                    <div class="item">
+                        <div class="project-two__item">
+                            <img src=" {% static 'assets/images/project/project-2-2.jpg' %} " alt="alefox">
+                            <div class="project-two__item__content">
+                                <p class="project-two__item__cats">Gardening</p>
+                                <h5 class="project-two__item__title"><a href=" {% static 'project-details.html' %} ">Lawn Care & Mowing</a></h5>
+                                <a href=" {% static 'project-details.html' %} " class="project-two__item__rm">
+                                    <i class="icofont-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div><!-- /.item -->
+                    <div class="item">
+                        <div class="project-two__item">
+                            <img src=" {% static 'assets/images/project/project-2-3.jpg' %} " alt="alefox">
+                            <div class="project-two__item__content">
+                                <p class="project-two__item__cats">Gardening</p>
+                                <h5 class="project-two__item__title"><a href=" {% static 'project-details.html' %} ">Garden Design</a></h5>
+                                <a href=" {% static 'project-details.html' %} " class="project-two__item__rm">
+                                    <i class="icofont-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div><!-- /.item -->
+                    <div class="item">
+                        <div class="project-two__item">
+                            <img src=" {% static 'assets/images/project/project-2-4.jpg' %} " alt="alefox">
+                            <div class="project-two__item__content">
+                                <p class="project-two__item__cats">Gardening</p>
+                                <h5 class="project-two__item__title"><a href=" {% static 'project-details.html' %} ">General Landscaping</a></h5>
+                                <a href=" {% static 'project-details.html' %} " class="project-two__item__rm">
+                                    <i class="icofont-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div><!-- /.item -->
+                    <div class="item">
+                        <div class="project-two__item">
+                            <img src=" {% static 'assets/images/project/project-2-5.jpg' %} " alt="alefox">
+                            <div class="project-two__item__content">
+                                <p class="project-two__item__cats">Gardening</p>
+                                <h5 class="project-two__item__title"><a href=" {% static 'project-details.html' %} ">Tree Felling</a></h5>
+                                <a href=" {% static 'project-details.html' %} " class="project-two__item__rm">
+                                    <i class="icofont-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div><!-- /.item -->
+                    <div class="item">
+                        <div class="project-two__item">
+                            <img src=" {% static 'assets/images/project/project-2-1.jpg' %} " alt="alefox">
+                            <div class="project-two__item__content">
+                                <p class="project-two__item__cats">Gardening</p>
+                                <h5 class="project-two__item__title"><a href=" {% static 'project-details.html' %} ">Garden Maintenance</a></h5>
+                                <a href=" {% static 'project-details.html' %} " class="project-two__item__rm">
+                                    <i class="icofont-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div><!-- /.item -->
+                </div>
+            </div><!-- /.container -->
+        </section><!-- /.project-two -->
+
+  {%endblock%}

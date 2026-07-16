@@ -1,0 +1,130 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">Products Details</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Products</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+        <section class="product-details">
+            <div class="container">
+                <!-- /.product-details -->
+                <div class="row">
+                    <div class="col-lg-6 col-xl-6 wow fadeInLeft" data-wow-delay="200ms">
+                        <div class="product-details__gallery">
+                            <div class="product-details__gallery__flash">
+                                <span class="product-details__gallery__flash__off">20% Off</span>
+                            </div>
+                            <div class="product-details__carousel alefox-slick__carousel" data-slick-options='{
+						"slidesToShow": 1,
+						"slidesToScroll": 1,
+						"asNavFor": ".product-details__carousel-thumb",
+						"autoplay": true,
+						"infinite": true,
+						"dots": false,
+						"centerPadding": 0,
+						"arrows": false,
+						"nextArrow": "<button class=\"next\"><i class=\"icon-right-arrow-two1\"></i></button>",
+						"prevArrow": "<button class=\"prev\"><i class=\"icon-right-arrow-two\"></i></button>"
+						}'>
+                                <div class="item">
+                                    <div class="product-details__gallery__image">
+                                        <img src="{{products.image1.url}}" alt="alefox">
+                                        <a class="img-popup" href=" {% static 'assets/images/products/product-d-1-1.png' %} "><span class="icon-magnifying-glass"></span></a><!-- /.product-image -->
+                                    </div>
+                                </div><!-- item -->
+                            </div>
+                        </div>
+                    </div><!-- /.column -->
+                    <div class="col-lg-6 col-xl-6 wow fadeInRight" data-wow-delay="300ms">
+                        <div class="product-details__content">
+                            <h3 class="product-details__title">{{products.name}}</h3><!-- /.product-title -->
+                            <div class="product-details__price">
+                                <span class="product-details__price__regular">₹{{products.price}}</span>
+                                <span class="product-details__price__offer">₹{{products.base_price}}</span>
+                                <span class="product-details__price__stock">In stock</span>
+                            </div><!-- /.product-price -->
+                            {% if offer %}
+                            <div class="product-details__offer">
+                                <p class="text-success">Offer: {{ offer.discount }}% off</p>
+                                <p>Valid till: {{ offer.offer_expiry_date }}</p>
+                            </div>
+                            {% endif %}
+                            <div class="product-details__review">
+                                <span class="icofont-star"></span>
+                                <span class="icofont-star"></span>
+                                <span class="icofont-star"></span>
+                                <span class="icofont-star"></span>
+                                <span class="icofont-star"></span>
+                                <a href=" {% static 'product-details.html' %} ">( 5 Customer Review )</a>
+                            </div><!-- /.review-ratings -->
+                            <div class="product-details__excerpt">
+                                {{products.desc}}
+                            </div><!-- /.excerp-text -->
+                            <div class="product-details__qty">
+
+                            <form action="/add_to_cart" method="post" class="signin-form" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="color-quality-right">
+                                <h3 class="product-details__quantity__title">Quantity</h3>
+                                <input type="number" id="quantity" class="input-text qty text" step="1" min="1" max="" name="quantity" value="1" title="Qty" size="4" inputmode="numeric">
+                            </div>
+                                                <br>
+                            <!-- Hidden input fields for price, quantity, and product id -->
+                            <input type="hidden" name="price" value="{{ products.price }}" />
+                            <input type="hidden" name="pid" value="{{products.id}}" />
+                            <!-- Add other form inputs as needed -->
+
+                            {%if not is_farmer%}
+                            {%if profile != None%}
+                            <button type="submit" class="btn btn-primary">Add to Cart</button>
+                            {%else%}
+                            <a href="/adduser" class="btn btn-danger">Complete Profile</a>
+                            {%endif%}
+                            {%endif%}
+					</form>
+
+                            </div>
+                            <div class="product-details__socials">
+                                <h4 class="product-details__socials__title">Share:</h4>
+
+                                <a href="https://facebook.com/">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                    <span class="sr-only">Facebook</span>
+                                </a>
+                                <a href="https://pinterest.com/">
+                                    <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                    <span class="sr-only">Pinterest</span>
+                                </a>
+                                <a href="https://twitter.com/">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    <span class="sr-only">Twitter</span>
+                                </a>
+                                <a href="https://instagram.com/">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    <span class="sr-only">Instagram</span>
+                                </a>
+                            </div><!-- /.social-share -->
+                        </div>
+                    </div>
+                </div>
+                <!-- /.product-details -->
+
+            </div>
+        </section>
+        <!-- Products End -->
+
+
+
+   {%endblock%}

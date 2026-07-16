@@ -1,0 +1,75 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">User Detail</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>User Detail</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+
+        <section class="team-details">
+            <div class="container">
+                <div class="row gutter-y-60">
+                    <div class="col-lg-5 wow fadeInUp">
+                        <div class="team-details__image">
+                            <img src="{{alldetail.userprofile_image.url}}" alt="alefox">
+                        </div><!-- /.team-details__image -->
+                    </div><!-- /.col-lg-6 -->
+                    <div class="col-lg-7 wow fadeInRight" data-wow-delay="200ms">
+                        <div class="team-details__content">
+                            <h3 class="team-details__title">{{alldetail.user.name}}</h3><!-- /.team-details__title -->
+                            <div class="team-details__designation">Founder</div>
+                            <!-- /.team-details__designation -->
+                            <div class="team-details__social">
+
+                                <a href="https://facebook.com/">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                    <span class="sr-only">Facebook</span>
+                                </a>
+                                <a href="https://pinterest.com/">
+                                    <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                    <span class="sr-only">Pinterest</span>
+                                </a>
+                                <a href="https://twitter.com/">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    <span class="sr-only">Twitter</span>
+                                </a>
+                                <a href="https://instagram.com/">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    <span class="sr-only">Instagram</span>
+                                </a>
+                            </div><!-- /.team-details__social -->
+                            <div class="team-details__text">
+                                Address : {{alldetail.address}}
+                            </div>
+                            <div class="team-details__text">
+                                State : {{alldetail.state.name}}
+                            </div>
+                            <div class="team-details__text">
+                                City : {{alldetail.city.name}}
+                            </div>
+                            <br><br>
+                            <!-- /.team-details__text -->
+
+                            <div class="text-center mt-4">
+                            <a href="/editprofile" class="btn btn-outline-primary px-4 py-2 rounded-pill me-2 shadow-sm">Edit Profile</a>
+                            <a href="/logout" class="btn btn-danger px-4 py-2 rounded-pill shadow-sm">Logout</a>
+                        </div>
+                        </div><!-- /.team-details__content -->
+                    </div><!-- /.col-lg-6 -->
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /.team-details -->
+
+{%endblock%}

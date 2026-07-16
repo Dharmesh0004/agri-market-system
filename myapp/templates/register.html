@@ -1,0 +1,175 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">Register</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Register</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+        <!-- Register Start -->
+        <section class="register-page">
+            <div class="container">
+                <div class="register-page__wrap">
+                    <h3 class="register-page__wrap__title">Register your Account:</h3>
+                    <form class="register-page__form" action="/signup" method="post">
+                        {%csrf_token%}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="register-page__form-input-box">
+                                    <input
+                                type="text"
+                                id="name1"
+                                name="name1"
+                                placeholder="Enter your full name"
+                                required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="register-page__form-input-box">
+                                    <input
+                                type="email"
+                                id="email1"
+                                name="email1"
+                                placeholder="Enter your email address"
+                                required
+                                oninput="
+                                    const email = this.value.trim();
+                                    const isValidEmailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                                    const containsGmail = email.includes('@gmail.com');
+                                    if (!isValidEmailFormat || !containsGmail) {
+                                        this.setCustomValidity('Please enter a valid Gmail address');
+                                        this.reportValidity();
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.reportValidity();
+                                    }
+                                ">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="register-page__form-input-box">
+                                    <input
+                                type="password"
+                                id="password1"
+                                name="password1"
+                                placeholder="Enter a strong password"
+                                required
+                                oninput="
+                                    const password = this.value.trim();
+                                    const hasLowerCase = /[a-z]/.test(password);
+                                    const hasDigit = /\d/.test(password);
+                                    if (password.length < 5) {
+                                        this.setCustomValidity('Password must be at least 5 characters long');
+                                        this.reportValidity();
+                                    } else if (!hasLowerCase) {
+                                        this.setCustomValidity('Password must contain at least one lowercase letter');
+                                        this.reportValidity();
+                                    } else if (!hasDigit) {
+                                        this.setCustomValidity('Password must contain at least one digit');
+                                        this.reportValidity();
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.reportValidity();
+                                    }
+                                ">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="register-page__form-input-box">
+                                    <input
+                                type="text"
+                                id="phone1"
+                                name="phone1"
+                                placeholder="Enter your 10-digit phone number"
+                                required
+                                oninput="
+                                    const phoneNumber = this.value.trim();
+                                    if (!/^[0-9]{10}$/.test(phoneNumber)) {
+                                        this.setCustomValidity('Phone number must be 10 digits');
+                                        this.reportValidity();
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.reportValidity();
+                                    }
+                                ">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-form__input-box" id="id-proof-group" style="display:none;">
+                            <label for="id_proof">ID Proof <span class="text-danger">*</span></label>
+                            <input
+                                type="file"
+                                id="id_proof"
+                                name="id_proof1"
+                                class="form-control-file"
+                                accept="image/*"
+                                required>
+                        </div>
+
+                        <!-- User Type -->
+                        <div class="col-md-12">
+                            <label>User Type <span class="text-danger">*</span></label>
+                            <div class="form-check">
+                                <input
+                                    type="radio"
+                                    id="vendor_radio"
+                                    name="usertype"
+                                    value="Farmer"
+                                    class="form-check-input"
+                                    required>
+                                <label for="vendor_radio" class="form-check-label">Farmer</label>
+                            </div>
+                            <div class="form-check">
+                                <input
+                                    type="radio"
+                                    id="user_radio"
+                                    name="usertype"
+                                    value="User"
+                                    class="form-check-input"
+                                    required>
+                                <label for="user_radio" class="form-check-label">User</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <input type="checkbox" /> <label>I agree the term’s & conditions</label><br><br>
+                        <button type="submit" class="alefox-btn">
+                            <span class="alefox-btn__item"></span>
+                            <span class="alefox-btn__item"></span>
+                            <span class="alefox-btn__item"></span>
+                            <span class="alefox-btn__item"></span>
+                            Register Now
+                        </button>
+                    </div>
+
+                    </form>
+                </div><!-- form -->
+            </div>
+        </section>
+        <!-- Register End -->
+<script>
+    // Show ID proof input when either User or Vendor is selected
+    document.querySelectorAll('input[name="usertype"]').forEach(input => {
+        input.addEventListener('change', function() {
+            const idProofGroup = document.getElementById('id-proof-group');
+            if (this.value === 'User' || this.value === 'Farmer') {
+                idProofGroup.style.display = 'block'; // Show ID proof input
+            } else {
+                idProofGroup.style.display = 'none'; // Hide ID proof input
+            }
+        });
+    });
+</script>
+
+
+    {%endblock%}

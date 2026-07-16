@@ -1,0 +1,135 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">Team Details</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Team</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+        <section class="team-details">
+            <div class="container">
+                <div class="row gutter-y-60">
+                    <div class="col-lg-5 wow fadeInUp">
+                        <div class="team-details__image">
+                            <img src=" {% static 'assets/images/team/team-d-1.jpg' %} " alt="alefox">
+                        </div><!-- /.team-details__image -->
+                    </div><!-- /.col-lg-6 -->
+                    <div class="col-lg-7 wow fadeInRight" data-wow-delay="200ms">
+                        <div class="team-details__content">
+                            <h3 class="team-details__title">Richard Behler</h3><!-- /.team-details__title -->
+                            <div class="team-details__designation">Founder</div>
+                            <!-- /.team-details__designation -->
+                            <div class="team-details__social">
+
+                                <a href="https://facebook.com/">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                    <span class="sr-only">Facebook</span>
+                                </a>
+                                <a href="https://pinterest.com/">
+                                    <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                    <span class="sr-only">Pinterest</span>
+                                </a>
+                                <a href="https://twitter.com/">
+                                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                                    <span class="sr-only">Twitter</span>
+                                </a>
+                                <a href="https://instagram.com/">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                    <span class="sr-only">Instagram</span>
+                                </a>
+                            </div><!-- /.team-details__social -->
+                            <div class="team-details__text">
+                                Lorem ipsum dolor sit amet, con adipiscing elit tiam convallis elit id impedie. Quisq commodo simply free ornare tortor.
+                                If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
+                            </div>
+                            <!-- /.team-details__text -->
+                            <ul class="list-unstyled team-details__list">
+                                <li>
+                                    <i class="icofont-check-circled"></i>
+                                    We help companies develop powerful corporate social
+                                </li>
+                                <li>
+                                    <i class="icofont-check-circled"></i>
+                                    Helped fund 3,265 Project powerful corporate poor.
+                                </li>
+                                <li>
+                                    <i class="icofont-check-circled"></i>
+                                    Metus dolor dictum enim, sed convalla urna nec erat.
+                                </li>
+                            </ul><!-- /.list-unstyled team-details__list -->
+                            <div class="team-details__progress">
+                                <h4 class="team-details__progress__title">Farmed</h4>
+                                <div class="team-details__progress__bar">
+                                    <div class="team-details__progress__inner count-bar" data-percent="85%">
+                                        <div class="team-details__progress__number count-text">80%</div>
+                                    </div>
+                                </div>
+                            </div><!-- /.skills-item -->
+                            <div class="team-details__progress">
+                                <h4 class="team-details__progress__title">Agriculture</h4>
+                                <div class="team-details__progress__bar">
+                                    <div class="team-details__progress__inner count-bar" data-percent="65%">
+                                        <div class="team-details__progress__number count-text">65%</div>
+                                    </div>
+                                </div>
+                            </div><!-- /.skills-item -->
+                            <div class="team-details__progress">
+                                <h4 class="team-details__progress__title">Harvest</h4>
+                                <div class="team-details__progress__bar">
+                                    <div class="team-details__progress__inner count-bar" data-percent="75%">
+                                        <div class="team-details__progress__number count-text">75%</div>
+                                    </div>
+                                </div>
+                            </div><!-- /.skills-item -->
+                        </div><!-- /.team-details__content -->
+                    </div><!-- /.col-lg-6 -->
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /.team-details -->
+
+        <section class="team-form-one">
+            <!-- /.team-form-one__bg -->
+            <div class="container wow fadeInUp" data-wow-delay="00ms">
+                <div class="sec-title text-center">
+
+                    <h6 class="sec-title__tagline bw-split-in-right"><span class="sec-title__tagline__left-leaf" style="background-image: url( {% static 'assets/images/shapes/leaf.png' %} );"></span>Contact with me<span class="sec-title__tagline__right-leaf" style="background-image: url(assets/images/shapes/leaf.png);"></span></h6><!-- /.sec-title__tagline -->
+
+                    <h3 class="sec-title__title bw-split-in-left">Ready to Work With Me</h3><!-- /.sec-title__title -->
+                </div><!-- /.sec-title -->
+                <form class="form-one team-form-one__form contact-form-validated " action="https://bracketweb.com/alefox-html/inc/sendemail.php">
+                    <div class="form-one__group">
+                        <div class="form-one__control ">
+                            <input type="text" name="name" placeholder="Your name">
+                        </div><!-- /.form-one__control  -->
+                        <div class="form-one__control">
+                            <input type="email" name="email" placeholder="Email address">
+                        </div><!-- /.form-one__control -->
+                        <div class="form-one__control form-one__control--full">
+                            <textarea name="message" placeholder="Write  a message"></textarea><!-- /# -->
+                        </div><!-- /.form-one__control -->
+                        <div class="form-one__control form-one__control--full text-center">
+                            <button type="submit" class="alefox-btn">
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                <span class="alefox-btn__item"></span>
+                                Send a message
+                            </button>
+                        </div><!-- /.form-one__control -->
+                    </div><!-- /.form-one__group -->
+                </form>
+                <div class="result"></div><!-- /.result -->
+            </div><!-- /.container -->
+        </section><!-- /.team-form-one -->
+
+     {%endblock%}

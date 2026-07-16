@@ -1,0 +1,190 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+<style>
+    /* General Form Styles */
+.contact-two__form {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-one__group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input Field Styles */
+.form-one__control input[type="text"],
+.form-one__control input[type="email"],
+.form-one__control textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+/* Placeholder Styling */
+.form-one__control input::placeholder,
+.form-one__control textarea::placeholder {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Focus Effect */
+.form-one__control input:focus,
+.form-one__control textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0px 0px 4px rgba(0, 123, 255, 0.5);
+}
+
+/* Textarea Specific Styles */
+.form-one__control textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+
+@keyframes ripple {
+    to {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+    }
+}
+
+</style>
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">Contact Us</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Contact</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+
+        <section class="contact-info contact-info--contact-page">
+            <div class="container">
+                <div class="row gutter-y-30">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-info__item">
+                            <div class="contact-info__item__icon"><span class="icon-phone-call"></span></div>
+                            <div class="contact-info__item__content">
+                                <h3 class="contact-info__item__title">Call This Now</h3>
+                                <p class="contact-info__item__text"><a href=" {% static 'tel:+044461556695' %} ">+91 87598 69854</a></p>
+                            </div>
+                        </div><!-- item -->
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-info__item">
+                            <div class="contact-info__item__icon"><span class="icon-email"></span></div>
+                            <div class="contact-info__item__content">
+                                <h3 class="contact-info__item__title">Your Message</h3>
+                                <p class="contact-info__item__text"><a href=" {% static 'mailto:your@gmail.com' %} ">alefox@gmail.com</a></p>
+                            </div>
+                        </div><!-- item -->
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-info__item">
+                            <div class="contact-info__item__icon"><span class="icon-location"></span></div>
+                            <div class="contact-info__item__content">
+                                <h3 class="contact-info__item__title">Your Location</h3>
+                                <p class="contact-info__item__text">13/A, Rajdeep Complex, Maninagar, Ahmedabad</p>
+                            </div>
+                        </div><!-- item -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-two">
+            <div class="contact-two__bg" style="background-image: url( {% static 'assets/images/backgrounds/contact-bg-2.jpg' %} );"></div>
+            <div class="contact-two__shape" style="background-image: url( {% static 'assets/images/shapes/contact-2-shape-1.png' %} );"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 col-xl-5">
+                        <form class="contact-two__form " data-wow-duration="1500ms" action="/contact" method="post">
+                            {%csrf_token%}
+                            <div class="sec-title text-center">
+
+                                <h6 class="sec-title__tagline bw-split-in-right"><span class="sec-title__tagline__left-leaf" style="background-image: url( {% static 'assets/images/shapes/leaf.png' %} );"></span>Contact Us<span class="sec-title__tagline__right-leaf" style="background-image: url(assets/images/shapes/leaf.png);"></span></h6><!-- /.sec-title__tagline -->
+
+                                <h3 class="sec-title__title bw-split-in-left">Get in Touch</h3><!-- /.sec-title__title -->
+                            </div><!-- /.sec-title -->
+                            <div class="form-one__group">
+                                <div class="form-one__control form-one__control--full">
+                                    <input type="text" name="name" placeholder="Name">
+                                </div><!-- /.form-one__control form-one__control--full -->
+                                <div class="form-one__control form-one__control--full">
+                                    <input type="email" name="email" placeholder="Email">
+                                </div><!-- /.form-one__control form-one__control--full -->
+                                <div class="form-one__control form-one__control--full">
+                                    <input type="text" name="subject" placeholder="subject">
+                                </div><!-- /.form-one__control form-one__control--full -->
+                                <div class="form-one__control form-one__control--full">
+                                    <textarea name="message" placeholder="subject"></textarea>
+                                </div><!-- /.form-one__control form-one__control--full -->
+                                <div class="form-one__control form-one__control--full">
+                                    <button type="submit" class="alefox-btn">
+                                        <span class="alefox-btn__item"></span>
+                                        <span class="alefox-btn__item"></span>
+                                        <span class="alefox-btn__item"></span>
+                                        <span class="alefox-btn__item"></span>
+                                        Send Request
+                                    </button>
+                                </div><!-- /.form-one__control -->
+                            </div><!-- /.form-one__group -->
+                        </form>
+                    </div>
+                    <div class="col-md-6 col-xl-7 d-flex align-items-center wow fadeInUp">
+                        <ul class="contact-two__list">
+                            <li class="contact-two__item">
+                                <div class="contact-two__item__icon"><span class="icon-phone-call"></span></div>
+                                <div class="contact-two__item__content">
+                                    <h3 class="contact-two__item__title">Call This Now</h3>
+                                    <p class="contact-two__item__text"><a href=" {% static 'tel:+044461556695' %} ">+91 87598 69854</a></p>
+                                </div>
+                            </li><!-- item -->
+                            <li class="contact-two__item">
+                                <div class="contact-two__item__icon"><span class="icon-email"></span></div>
+                                <div class="contact-two__item__content">
+                                    <h3 class="contact-two__item__title">Your Message</h3>
+                                    <p class="contact-two__item__text"><a href=" {% static 'mailto:your@gmail.com' %} ">alefox@gmail.com</a></p>
+                                </div>
+                            </li><!-- item -->
+                            <li class="contact-two__item">
+                                <div class="contact-two__item__icon"><span class="icon-location"></span></div>
+                                <div class="contact-two__item__content">
+                                    <h3 class="contact-two__item__title">Your Location</h3>
+                                    <p class="contact-two__item__text">13/A, Rajdeep Complex, Maninagar, Ahmedabad</p>
+                                </div>
+                            </li><!-- item -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-map">
+            <div class="google-map__">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14691.378791051493!2d72.59405845246165!3d22.99273766572392!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85c2e335ed6b%3A0xd19a77c6688f5c9b!2sManinagar%2C%20Ahmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1736239940384!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <!-- /.google-map -->
+        </section><!-- /.contact-map -->
+
+{%endblock%}

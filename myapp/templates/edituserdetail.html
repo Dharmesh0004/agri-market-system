@@ -1,0 +1,142 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+        <section class="page-header">
+            <div class="page-header__shape-left"></div>
+            <div class="page-header__shape-right"></div>
+            <div class="page-header__bg"></div>
+            <!-- /.page-header__bg -->
+            <div class="container">
+                <h2 class="page-header__title bw-split-in-down">User Detail</h2>
+                <ul class="alefox-breadcrumb list-unstyled">
+                    <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                    <li><span>Update User Detail</span></li>
+                </ul><!-- /.thm-breadcrumb list-unstyled -->
+            </div><!-- /.container -->
+        </section><!-- /.page-header -->
+
+
+<section class="user-detail">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 col-sm-10">
+                <div class="user-detail-content border shadow-sm p-4 rounded bg-white">
+                    <h3 class="text-center mb-4 text-primary">User Detail</h3>
+                    <p class="text-center text-muted mb-4">Please fill in your details to continue</p>
+                    <form action="/adduser" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Address Field -->
+                        <div class="form-group mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea
+                                class="form-control rounded-pill"
+                                id="address"
+                                name="address"
+                                rows="3"
+                                placeholder="Enter your address"
+                                required
+                                oninput="
+                                    if (this.value.trim().length < 10) {
+                                        this.setCustomValidity('Address must be at least 10 characters long');
+                                        this.reportValidity();
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.reportValidity();
+                                    }">
+                            {{data.address}}</textarea>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="id_state" class="form-label">State Category</label>
+                            <select
+                                name="state"
+                                id="id_state"
+                                class="form-control rounded-pill"
+                                required>
+                                {% for s in states %}
+                                    <option value="{{ s.id }}">{{ s.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="id_city" class="form-label">City Category</label>
+                            <select
+                                name="city"
+                                id="id_city"
+                                class="form-control rounded-pill"
+                                required>
+                                {% for c in cities %}
+                                    <option value="{{ c.id }}">{{ c.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Profile Image -->
+                        <div class="form-group mb-3">
+                            <label for="profile_image" class="form-label">Profile Image</label>
+                            <img src="/media/{{data.userprofile_image}}" width="100px">
+                            <input
+                                type="file"
+                                name="profile_image"
+                                id="profile_image"
+                                class="form-control-file"
+                                accept="image/*"
+                                required
+                                oninput="
+                                    const file = this.files[0];
+                                    if (!file) {
+                                        this.setCustomValidity('Profile image is required');
+                                        this.reportValidity();
+                                    } else {
+                                        const validImageTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                                        if (!validImageTypes.includes(file.type)) {
+                                            this.setCustomValidity('Only JPG, PNG, and GIF images are allowed');
+                                            this.reportValidity();
+                                        } else {
+                                            this.setCustomValidity('');
+                                            this.reportValidity();
+                                        }
+                                    }">
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="form-group mb-3">
+                            <label for="date_of_birth" class="form-label">Date of Birth</label>
+                            <input
+                                type="date"
+                                class="form-control rounded-pill"
+                                id="date_of_birth"
+                                name="date_of_birth"
+                                value="{{data.date_of_birth | date:'Y-m-d'}}"
+                                required
+                                oninput="
+                                    const dob = new Date(this.value);
+                                    const today = new Date();
+                                    if (dob >= today) {
+                                        this.setCustomValidity('Date of birth cannot be in the future');
+                                        this.reportValidity();
+                                    } else {
+                                        this.setCustomValidity('');
+                                        this.reportValidity();
+                                    }">
+                        </div>
+
+
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-block w-100 py-2 rounded-pill shadow">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{%endblock%}
